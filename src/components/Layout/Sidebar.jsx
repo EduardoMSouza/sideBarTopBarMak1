@@ -22,8 +22,8 @@ const styles = {
     nav: "flex-1 p-4 space-y-1 overflow-y-auto",
 
     // Links principais
-    navLink: "flex items-center space-x-3 p-3 rounded-xl transition-all duration-200",
-    navLinkActive: "bg-blue-500 text-white shadow-lg",
+    navLink: "flex items-center justify-between p-3 rounded-xl transition-all duration-200",
+    navLinkActive: "bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg",
     navLinkInactive:
         "text-slate-700 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50",
 
@@ -75,8 +75,15 @@ export function Sidebar() {
                                     }`
                                 }
                             >
-                                {item.icon}
-                                <span className="font-medium">{item.name}</span>
+                                <div className="flex items-center space-x-3">
+                                    {item.icon}
+                                    <span className="font-medium">{item.name}</span>
+                                </div>
+                                {typeof item.badge === "number" && (
+                                    <span className="ml-2 text-xs bg-red-500 text-white rounded-full px-2 py-0.5">
+                                        {item.badge}
+                                    </span>
+                                )}
                             </NavLink>
                         )}
 
@@ -122,6 +129,21 @@ export function Sidebar() {
                     </React.Fragment>
                 ))}
             </nav>
+            {/* Footer user card */}
+            <div className="p-4 border-t border-slate-200/50 dark:border-slate-700/50">
+                <div className="flex items-center justify-between bg-slate-100 dark:bg-slate-800 rounded-xl p-3">
+                    <div className="flex items-center space-x-3">
+                        <img src="/src/assets/jayCutleGordo.png" alt="User" className="w-8 h-8 rounded-full" />
+                        <div>
+                            <p className="text-sm font-medium text-slate-700 dark:text-slate-200">Alex Johnson</p>
+                            <p className="text-xs text-slate-500">Administrator</p>
+                        </div>
+                    </div>
+                    <button className="text-xs px-2 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600">
+                        Logout
+                    </button>
+                </div>
+            </div>
         </div>
     );
 }

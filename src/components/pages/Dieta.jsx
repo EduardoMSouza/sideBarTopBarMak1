@@ -1,4 +1,4 @@
-export default function Analytics() {
+export default function Dieta() {
     return (
         <div>
             <h1 className="text-2xl font-bold">Analise</h1>

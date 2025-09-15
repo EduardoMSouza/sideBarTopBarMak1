@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Zap, ChevronDown } from "lucide-react";
 import { menuItems } from "./menuItems";
-
 // Variáveis com classes do Tailwind
 const styles = {
     container:
@@ -42,14 +41,11 @@ const styles = {
     submenuLinkInactive:
         "text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50",
 };
-
 export function Sidebar() {
     const [openSubMenu, setOpenSubMenu] = useState(null);
-
     const toggleSubMenu = (id) => {
         setOpenSubMenu(openSubMenu === id ? null : id);
     };
-
     return (
         <div className={styles.container}>
             {/* Logo */}
@@ -61,66 +57,42 @@ export function Sidebar() {
                     <span className={styles.logoText}>MyApp</span>
                 </a>
             </div>
-
             {/* Navegação */}
             <nav className={styles.nav}>
                 {menuItems.map((item) => (
                     <React.Fragment key={item.id}>
                         {!item.children && (
-                            <NavLink
-                                to={item.path}
-                                className={({ isActive }) =>
-                                    `${styles.navLink} ${
-                                        isActive ? styles.navLinkActive : styles.navLinkInactive
-                                    }`
-                                }
-                            >
+                            <NavLink to={item.path} className={({ isActive }) => `${styles.navLink} ${
+                                        isActive ? styles.navLinkActive : styles.navLinkInactive}`}>
                                 {item.icon}
                                 <span className="font-medium">{item.name}</span>
                             </NavLink>
                         )}
-
                         {item.children && (
                             <div>
                                 <button
-                                    onClick={() => toggleSubMenu(item.id)}
-                                    className={styles.submenuButton}
-                                >
+                                    onClick={() => toggleSubMenu(item.id)} className={styles.submenuButton}>
                                     <div className="flex items-center space-x-3">
                                         {item.icon}
                                         <span className="font-medium">{item.name}</span>
                                     </div>
                                     <ChevronDown
                                         className={`${styles.submenuChevron} ${
-                                            openSubMenu === item.id ? "rotate-180" : ""
-                                        }`}
+                                            openSubMenu === item.id ? "rotate-180" : ""}`}
                                     />
                                 </button>
-
                                 {openSubMenu === item.id && (
                                     <div className={styles.submenuWrapper}>
                                         {item.children.map((child) => (
                                             <NavLink
-                                                key={child.id}
-                                                to={child.path}
-                                                className={({ isActive }) =>
-                                                    `${styles.submenuLink} ${
-                                                        isActive
-                                                            ? styles.submenuLinkActive
-                                                            : styles.submenuLinkInactive
-                                                    }`
-                                                }
-                                            >
+                                                key={child.id} to={child.path} className={({ isActive }) => `${styles.submenuLink} 
+                                                ${isActive ? styles.submenuLinkActive : styles.submenuLinkInactive}`}>
                                                 <span className="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
                                                 <span>{child.name}</span>
-                                            </NavLink>
-                                        ))}
-                                    </div>
-                                )}
-                            </div>
-                        )}
-                    </React.Fragment>
-                ))}
+                                            </NavLink>))}
+                                    </div>)}
+                            </div>)}
+                    </React.Fragment>))}
             </nav>
         </div>
     );

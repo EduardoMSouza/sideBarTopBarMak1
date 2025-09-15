@@ -1,4 +1,4 @@
-// src/pages/Relatorios.jsx
+// src/pages/Reports.jsx
 import React from 'react';
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
@@ -21,7 +21,7 @@ const imcGorduraCorporal = [
     { name: 'Mai', imc: 23, gordura: 19 },
 ];
 
-const Relatorios = () => {
+const Reports = () => {
     return (
         <div className="flex-1 p-6 bg-gray-900 text-gray-100 min-h-screen animate-fade-in">
             <h1 className="text-3xl font-bold mb-8 text-white">Relatórios de Progresso</h1>
@@ -168,4 +168,4 @@ const Relatorios = () => {
     );
 };
 
-export default Relatorios;
+export default Reports;

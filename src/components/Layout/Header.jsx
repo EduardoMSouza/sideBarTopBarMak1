@@ -3,11 +3,11 @@ import { Search, Filter, Bell, Plus, Sun, ChevronDown, Settings } from "lucide-r
 
 export function Header() {
     return (
-        <div className="bg-white border-b border-gray-200 px-6 py-4">
+        <div className="dark:bg-slate-900/80 border-b border-gray-200 px-6 py-4">
             <div className="flex items-center justify-between">
                 {/* Seção da esquerda - Título do Dashboard */}
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-800">Dashboard</h1>
+                    <h1 className="text-2xl font-bold text-white">Dashboard</h1>
                 </div>
 
                 {/* Seção do centro - Barra de pesquisa */}
@@ -59,7 +59,7 @@ export function Header() {
                             className="w-8 h-8 rounded-full ring-2 ring-blue-500"
                         />
                         <div className="hidden md:block">
-                            <p className="text-sm font-medium text-slate-600">Alex Johnson</p>
+                            <p className="text-sm font-medium text-slate-600">Eduardo</p>
                             <p className="text-xs text-slate-500">Administrator</p>
                         </div>
                         <ChevronDown className="w-4 h-4 text-slate-400" />

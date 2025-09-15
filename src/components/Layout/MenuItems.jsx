@@ -3,9 +3,9 @@
 import React from 'react';
 import {
     Home,
-    BarChart2,
+    Beef ,
     Users,
-    ShoppingCart,
+    Dumbbell ,
     MessageSquare,
     FileText,
     Settings,
@@ -14,49 +14,43 @@ import {
 export const menuItems = [
     {
         id: 1,
-        name: 'Dashboard',
+        name: 'Resumo',
         icon: <Home className="w-5 h-5" />,
-        path: '/dashboard',
+        path: '/resumo',
     },
     {
         id: 2,
-        name: 'Analytics',
-        icon: <BarChart2 className="w-5 h-5" />,
-        path: '/analytics',
+        name: 'Dieta',
+        icon: <Beef  className="w-5 h-5" />,
+        path: '/dieta',
     },
     {
-        id: 3,
-        name: 'Gestão', // Item pai do submenu
+        id: 3, // Adicionado id 3
+        name: 'Usuários', // Adicionado item Usuários
         icon: <Users className="w-5 h-5" />,
-        // A propriedade 'children' indica que este item tem um submenu
-        children: [
-            {
-                id: 31,
-                name: 'Usuários',
-                path: '/users',
-            },
-            {
-                id: 32,
-                name: 'E-commerce',
-                path: '/ecommerce',
-            },
-        ],
+        path: '/users',
     },
     {
         id: 4,
-        name: 'Messages',
+        name: 'Treino',
+        icon: <Dumbbell className="w-5 h-5" />,
+        path: '/treino',
+    },
+    {
+        id: 5, // Adicionado id 5
+        name: 'Mensagens', // Adicionado item Mensagens
         icon: <MessageSquare className="w-5 h-5" />,
         path: '/messages',
     },
     {
-        id: 5,
-        name: 'Reports',
+        id: 6, // Adicionado id 6
+        name: 'Reports', // Adicionado item Relatórios
         icon: <FileText className="w-5 h-5" />,
         path: '/reports',
     },
     {
-        id: 6,
-        name: 'Settings',
+        id: 7, // Adicionado id 7
+        name: 'Configurações', // Adicionado item Configurações
         icon: <Settings className="w-5 h-5" />,
         path: '/settings',
     },

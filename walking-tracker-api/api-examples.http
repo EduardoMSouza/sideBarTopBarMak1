@@ -1,0 +1,154 @@
+### Exemplos de Requisições para a Walking Tracker API
+### Use este arquivo com extensões como REST Client no VS Code
+
+### Variáveis
+@baseUrl = http://localhost:8080/api
+@userId = 1
+@walkId = 1
+
+### ========== USUÁRIOS ==========
+
+### Criar usuário
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "João Silva",
+  "email": "joao@email.com"
+}
+
+### Listar todos os usuários
+GET {{baseUrl}}/users
+
+### Buscar usuário por ID
+GET {{baseUrl}}/users/{{userId}}
+
+### Buscar usuário por email
+GET {{baseUrl}}/users/email/joao@email.com
+
+### Atualizar usuário
+PUT {{baseUrl}}/users/{{userId}}
+Content-Type: application/json
+
+{
+  "name": "João Silva Santos",
+  "email": "joao.santos@email.com"
+}
+
+### Buscar usuário por nome
+GET {{baseUrl}}/users/search?name=João
+
+### Remover usuário
+DELETE {{baseUrl}}/users/{{userId}}
+
+### ========== CAMINHADAS ==========
+
+### Registrar caminhada
+POST {{baseUrl}}/walks/user/{{userId}}
+Content-Type: application/json
+
+{
+  "distance": 5.2,
+  "duration": 45,
+  "startTime": "2024-01-20T07:00:00",
+  "notes": "Caminhada matinal no parque",
+  "caloriesBurned": 260
+}
+
+### Registrar caminhada simples (calorias calculadas automaticamente)
+POST {{baseUrl}}/walks/user/{{userId}}
+Content-Type: application/json
+
+{
+  "distance": 3.8,
+  "duration": 30,
+  "startTime": "2024-01-20T18:30:00",
+  "notes": "Caminhada após o trabalho"
+}
+
+### Listar caminhadas do usuário
+GET {{baseUrl}}/walks/user/{{userId}}
+
+### Buscar caminhada por ID
+GET {{baseUrl}}/walks/{{walkId}}
+
+### Buscar caminhadas por período
+GET {{baseUrl}}/walks/user/{{userId}}/period?startDate=2024-01-01T00:00:00&endDate=2024-01-31T23:59:59
+
+### Buscar caminhadas por distância mínima
+GET {{baseUrl}}/walks/user/{{userId}}/distance?minDistance=5.0
+
+### Atualizar caminhada
+PUT {{baseUrl}}/walks/{{walkId}}
+Content-Type: application/json
+
+{
+  "distance": 6.0,
+  "duration": 50,
+  "startTime": "2024-01-20T07:00:00",
+  "notes": "Caminhada matinal no parque - percurso estendido"
+}
+
+### Remover caminhada
+DELETE {{baseUrl}}/walks/{{walkId}}
+
+### ========== ESTATÍSTICAS ==========
+
+### Obter estatísticas gerais do usuário
+GET {{baseUrl}}/walks/user/{{userId}}/stats
+
+### Obter estatísticas mensais do usuário
+GET {{baseUrl}}/walks/user/{{userId}}/stats/monthly
+
+### ========== EXEMPLOS DE DADOS PARA TESTE ==========
+
+### Criar usuário Maria
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Maria Santos",
+  "email": "maria@email.com"
+}
+
+### Criar usuário Pedro
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Pedro Oliveira",
+  "email": "pedro@email.com"
+}
+
+### Registrar várias caminhadas para teste
+POST {{baseUrl}}/walks/user/1
+Content-Type: application/json
+
+{
+  "distance": 7.5,
+  "duration": 60,
+  "startTime": "2024-01-15T06:30:00",
+  "notes": "Caminhada longa no fim de semana"
+}
+
+###
+POST {{baseUrl}}/walks/user/1
+Content-Type: application/json
+
+{
+  "distance": 2.1,
+  "duration": 20,
+  "startTime": "2024-01-17T19:00:00",
+  "notes": "Caminhada rápida"
+}
+
+###
+POST {{baseUrl}}/walks/user/1
+Content-Type: application/json
+
+{
+  "distance": 4.0,
+  "duration": 35,
+  "startTime": "2024-01-16T07:15:00",
+  "notes": "Caminhada no bairro"
+}
